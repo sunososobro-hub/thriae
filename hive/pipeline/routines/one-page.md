@@ -30,11 +30,12 @@ Two lines: everything merges to the base branch (fast). The main branch is the r
 4. Check what is already merged. Nothing left to do: close it with the evidence. Only a person or a real device can finish it: label `needs-owner`, say in one sentence what is needed, release, take the next one.
 5. Do one chunk. Medium or high: run the project's tests. Open a PR to the base branch, usage line last.
 6. Low: merge now. Medium: merge once the tests pass. High: label the PR `needs-opus`, do not merge.
-7. Release the claim. Failed twice on the same issue: label it `needs-opus`.
+7. Merge conflict: merge the base branch into the PR branch (never rebase or force-push), keep both sides' intent, run the tests again, then merge. Still conflicting after one try, or unsure which side is right: label the PR `needs-fix` and say which files; the next worker takes it first.
+8. Release the claim. Failed twice on the same issue: label it `needs-opus`.
 
 ## Reviewer (strong model)
 1. Count open PRs and issues labelled `needs-opus`. None: reply done and stop.
-2. Review up to 4 PRs, oldest first: correctness, tests, project rules. Pass: comment `Strong review: PASS <head sha>`, then merge. Fail: say exactly what to change, swap the label to `needs-fix`.
+2. Review up to 4 PRs, oldest first: correctness, tests, project rules. Pass: comment `Strong review: PASS <head sha>`, then merge. Fail: say exactly what to change, swap the label to `needs-fix`. A conflict with the base branch also goes to `needs-fix`.
 3. Never pass a PR this session wrote.
 4. No PR left: do one `needs-opus` issue as a worker would.
 
