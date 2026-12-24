@@ -8,7 +8,7 @@ Use this page alone, or the full `core/` set, not both.
 | kind | labels | who sets it |
 |---|---|---|
 | priority | `P0` broken or blocks others, `P1` next, `P2` later | owner or planner |
-| type | `bug`, `feat`, `doc` | owner or planner |
+| type | `bug` broken, `improve` works but should be better, `feat` new, `doc` | owner or planner |
 | state | `claimed`, `needs-owner`, `needs-opus`, `needs-fix` | agents |
 
 No priority label counts as P2. Nothing else is needed to start work: an issue is takeable unless it is `claimed`, `needs-owner` or `needs-opus`.
@@ -25,7 +25,7 @@ Two lines: everything merges to the base branch (fast). The main branch is the r
 
 ## Worker (light model)
 1. Count first, read nothing: an open PR labelled `needs-fix`, or a takeable issue. Neither: reply done and stop.
-2. A `needs-fix` PR comes first. Otherwise take the highest priority; within it bug, then feat, then doc, then the oldest.
+2. A `needs-fix` PR comes first. Otherwise take the highest priority; within it bug and improve (same rank), then feat, then doc, then the oldest.
 3. Claim: add `claimed` and a comment (model, time), then read the comments again. If another claim is newer than the last release and older than yours, take the next issue.
 4. Check what is already merged. Nothing left to do: close it with the evidence. Only a person or a real device can finish it: label `needs-owner`, say in one sentence what is needed, release, take the next one.
 5. Do one chunk. Medium or high: run the project's tests. Open a PR to the base branch, usage line last.
